@@ -1,0 +1,31 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "redvec-worker",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-06",
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "ALARM_DEVICE",
+				"class_name": "AlarmDevice"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["AlarmDevice"]
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "redvec",
+			"database_id": "d96d386b-998c-4fa1-ab9c-750b7208657f",
+			"migrations_dir": "migrations"
+		}
+	],
+	"vars": {
+		"GITHUB_REPO": "jh0nz/redvec"
+	}
+}
