@@ -1,0 +1,43 @@
+name: Release ESP32 Firmware
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set firmware version from tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "$VERSION" > version.txt
+          echo "FW_VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Build ESP32 firmware with ESP-IDF v5.5.2
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.5.2
+          target: esp32
+          command: idf.py build
+
+      - name: Generate OTA version.json
+        run: |
+          SHA256=$(sha256sum build/redvec.bin | awk '{print $1}')
+          URL="https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/redvec.bin"
+          printf '{"version":"%s","url":"%s","sha256":"%s"}\n' "$FW_VERSION" "$URL" "$SHA256" > build/version.json
+          cat build/version.json
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/redvec.bin
+            build/version.json
