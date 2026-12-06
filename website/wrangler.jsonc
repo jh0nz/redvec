@@ -1,0 +1,25 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "website",
+	"compatibility_date": "2026-12-06",
+	"compatibility_flags": [
+		"nodejs_als"
+	],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	"services": [
+		{
+			"binding": "REDVEC_API",
+			"service": "redvec-worker"
+		}
+	],
+	"vars": {
+		"WORKER_HTTP_URL": "http://127.0.0.1:8787",
+		"PUBLIC_WORKER_WS_URL": "ws://127.0.0.1:8787"
+	},
+	"workers_dev": true,
+	"preview_urls": true
+}
