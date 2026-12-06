@@ -20,7 +20,7 @@ export const actions: Actions = {
 		const password = String(data.get('password') ?? '');
 		const next = safeNext(String(data.get('next') ?? '/'));
 
-		const res = await apiFetch(event.platform, '/api/auth/login', {
+		const res = await apiFetch('/api/auth/login', {
 			method: 'POST',
 			body: JSON.stringify({ email, password })
 		});
@@ -37,7 +37,7 @@ export const actions: Actions = {
 		const password = String(data.get('password') ?? '');
 		const next = safeNext(String(data.get('next') ?? '/'));
 
-		const res = await apiFetch(event.platform, '/api/auth/register', {
+		const res = await apiFetch('/api/auth/register', {
 			method: 'POST',
 			body: JSON.stringify({ email, password })
 		});

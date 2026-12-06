@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { apiFetch, clearSessionCookie } from '#lib/server/api.ts';
+import { apiFetch, clearSessionCookie, getWsBaseUrl } from '#lib/server/api.ts';
 
 export interface DeviceEvent {
 	id: number;
@@ -28,10 +28,10 @@ export interface DeviceView {
 }
 
 export const load: PageServerLoad = async (event) => {
-	const { locals, platform } = event;
+	const { locals } = event;
 	if (!locals.token) redirect(303, '/login');
 
-	const meRes = await apiFetch(platform, '/api/auth/me', {}, locals.token);
+	const meRes = await apiFetch('/api/auth/me', {}, locals.token);
 	if (meRes.status === 401) {
 		clearSessionCookie(event);
 		redirect(303, '/login');
@@ -39,9 +39,9 @@ export const load: PageServerLoad = async (event) => {
 	const meData = (await meRes.json().catch(() => ({}))) as { user?: { id: string; email: string } };
 
 	const [devicesRes, vapidRes, otaRes] = await Promise.all([
-		apiFetch(platform, '/api/devices', {}, locals.token),
-		apiFetch(platform, '/api/push/vapid-key', {}, locals.token),
-		apiFetch(platform, '/api/ota/latest', {}, locals.token).catch(() => null)
+		apiFetch('/api/devices', {}, locals.token),
+		apiFetch('/api/push/vapid-key', {}, locals.token),
+		apiFetch('/api/ota/latest', {}, locals.token).catch(() => null)
 	]);
 
 	const devicesData = (await devicesRes.json().catch(() => ({ devices: [] }))) as {
@@ -62,6 +62,6 @@ export const load: PageServerLoad = async (event) => {
 		devices: devicesData.devices ?? [],
 		vapidPublicKey: vapidData.publicKey ?? null,
 		githubOta: otaData.latest ?? null,
-		wsBaseUrl: platform?.env?.PUBLIC_WORKER_WS_URL || 'ws://127.0.0.1:8787'
+		wsBaseUrl: getWsBaseUrl()
 	};
 };

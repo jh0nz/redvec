@@ -14,7 +14,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 };
 
 export const actions: Actions = {
-	default: async ({ locals, platform, request }) => {
+	default: async ({ locals, request }) => {
 		if (!locals.token) redirect(303, '/login');
 		const data = await request.formData();
 		const deviceId = String(data.get('deviceId') ?? '').trim();
@@ -22,7 +22,6 @@ export const actions: Actions = {
 		const name = String(data.get('name') ?? '').trim();
 
 		const res = await apiFetch(
-			platform,
 			'/api/devices/claim',
 			{
 				method: 'POST',

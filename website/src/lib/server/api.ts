@@ -1,9 +1,9 @@
 import type { RequestEvent } from '@sveltejs/kit';
+import { env } from 'cloudflare:workers';
 
 export const SESSION_COOKIE = 'rv_session';
 
 export async function apiFetch(
-	platform: App.Platform | undefined,
 	path: string,
 	init: RequestInit = {},
 	token?: string | null
@@ -14,17 +14,16 @@ export async function apiFetch(
 		headers.set('content-type', 'application/json');
 	}
 
-	const binding = platform?.env?.REDVEC_API;
-	if (binding) {
-		try {
-			return await binding.fetch(new Request(`https://redvec-worker${path}`, { ...init, headers }));
-		} catch {
-			// Fallback to local dev HTTP URL if service binding isn't running locally
-		}
+	if (env.REDVEC_API) {
+		return env.REDVEC_API.fetch(new Request(`https://redvec-worker${path}`, { ...init, headers }));
 	}
 
-	const baseUrl = platform?.env?.WORKER_HTTP_URL || 'http://127.0.0.1:8787';
+	const baseUrl = env.WORKER_HTTP_URL || 'http://127.0.0.1:8787';
 	return fetch(`${baseUrl}${path}`, { ...init, headers });
+}
+
+export function getWsBaseUrl(): string {
+	return env.PUBLIC_WORKER_WS_URL || 'ws://127.0.0.1:8787';
 }
 
 export function setSessionCookie(event: RequestEvent, token: string): void {
