@@ -22,6 +22,7 @@
         buildInputs = [
           pkgs.esp-idf-xtensa
           pkgs.tio
+          pkgs.openssl
         ];
       };
     };
