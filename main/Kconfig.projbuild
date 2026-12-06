@@ -1,0 +1,15 @@
+menu "RedVec Configuration"
+
+    config REDVEC_WS_URL
+        string "Cloudflare Worker WebSocket Base URL"
+        default "wss://redvec-worker.workers.dev"
+        help
+            Base wss:// URL of your deployed redvec-worker (without trailing slash).
+
+    config REDVEC_AP_PASS
+        string "SoftAP Setup WiFi Password"
+        default "redvec1234"
+        help
+            WPA2 password (minimum 8 characters) for the RedVec-XXXX setup WiFi network.
+
+endmenu
