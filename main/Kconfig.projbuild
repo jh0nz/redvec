@@ -2,7 +2,7 @@ menu "RedVec Configuration"
 
     config REDVEC_WS_URL
         string "Cloudflare Worker WebSocket Base URL"
-        default "wss://redvec-worker.workers.dev"
+        default "wss://redvec-worker.jhondeycraft776.workers.dev"
         help
             Base wss:// URL of your deployed redvec-worker (without trailing slash).
 

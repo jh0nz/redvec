@@ -17,8 +17,8 @@
 		}
 	],
 	"vars": {
-		"WORKER_HTTP_URL": "http://127.0.0.1:8787",
-		"PUBLIC_WORKER_WS_URL": "ws://127.0.0.1:8787"
+		"WORKER_HTTP_URL": "https://redvec-worker.jhondeycraft776.workers.dev",
+		"PUBLIC_WORKER_WS_URL": "wss://redvec-worker.jhondeycraft776.workers.dev"
 	},
 	"workers_dev": true,
 	"preview_urls": true
